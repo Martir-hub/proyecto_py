@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Gráficos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1><a href="{{ url_for('index') }}">DataVizFlask</a></h1>
+            <span class="nav-link">Dashboard Principal</span>
+        </nav>
+    </header>
+    
+    <main class="dashboard-container">
+        <aside class="sidebar">
+            <h2>Crear Gráfico Personalizado</h2>
+            <form id="chartForm">
+                <label for="titulo">Título del Gráfico:</label>
+                <input type="text" id="titulo" name="titulo" value="Mi Nuevo Gráfico" required>
+
+                <label for="tipo_grafico">Tipo de Gráfico:</label>
+                <select id="tipo_grafico" name="tipo_grafico">
+                    <option value="linea">Línea</option>
+                    <option value="barra">Barra</option>
+                    <option value="dispersion">Dispersión</option>
+                </select>
+
+                <div id="dataInputsContainer">
+                    <h4>Datos (Etiqueta, Valor):</h4>
+                </div>
+                <button type="button" id="addDataButton" class="small-button">➕ Agregar Dato</button>
+                
+                <hr>
+
+                <button type="submit" id="generateChartButton" class="cta-button">Generar Gráfico</button>
+            </form>
+
+            <section class="crud-panel">
+                <h4>Datos CRUD (En Memoria)</h4>
+                <button id="loadCrudDataButton" class="small-button">Cargar Datos de API</button>
+                <ul id="crudDataList">
+                </ul>
+            </section>
+        </aside>
+
+        <section class="chart-area">
+            <h2>Visualización</h2>
+            <div id="chartDisplay">
+                <p>Ingresa los datos y haz clic en "Generar Gráfico" para ver la visualización.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

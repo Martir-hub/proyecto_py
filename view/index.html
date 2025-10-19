@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataVizFlask - Análisis de Datos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>DataVizFlask</h1>
+            <a href="{{ url_for('dashboard') }}" class="nav-link">Ir al Dashboard</a>
+         
+        </nav>
+    </header>
+    <main class="portada-container">
+        <section class="hero">
+            <h2>Analiza tus Datos con Potencia y Simplicidad</h2>
+            <p>Convierte tus datos brutos en visualizaciones interactivas con Python, Pandas y Matplotlib.</p>
+        </section>
+        <section class="beneficios">
+            <h3>Beneficios Clave:</h3>
+            <ul>
+                <li>**Visualizaciones Rápidas:** Genera gráficos de línea, barra y dispersión al instante.</li>
+                <li>**API RESTful:** Gestiona tus datos de entrada con operaciones CRUD.</li>
+                <li>**Tecnología Python:** Proyecto desarrollado con el poder de Flask y Pandas.</li>
+            </ul>
+            <a href="{{ url_for('dashboard') }}" class="cta-button">¡Comenzar a Analizar!</a>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 DataVizFlask</p>
+    </footer>
+</body>
+</html>
